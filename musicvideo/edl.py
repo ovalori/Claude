@@ -114,7 +114,7 @@ SHOTS = [
 TEXT = [
     (1.8, 6.4, "IT WAS ONLY A DREAM", "title", 84, "(h-text_h)/2"),
     (215.5, 222.0, "IT WAS ONLY A DREAM", "title", 72, "h/2-90"),
-    (216.5, 222.0, "Music: “La La La” — Naughty Boy ft. Sam Smith", "small", 30, "h/2+20"),
+    (216.5, 222.0, "Music: “La La La” — Naughty Boy ft. Sam Smith", "small", 40, "h/2+15"),
 ]
 
 # Muffled-hearing window after the crash (song seconds): silence, then music returns muffled

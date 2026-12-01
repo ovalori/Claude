@@ -18,7 +18,7 @@ RAW, SONG, WORK = sys.argv[1], sys.argv[2], sys.argv[3]
 BEATS = json.load(open(sys.argv[4]))["beats"] if len(sys.argv) > 4 else None
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = {"title": os.path.join(HERE, "fonts", "Cormorant.ttf"),
-         "small": os.path.join(HERE, "fonts", "Montserrat.ttf")}
+         "small": os.path.join(HERE, "fonts", "CormorantItalic.ttf")}
 FPS, W, H = 30, 1920, 1080
 BAR = 66  # letterbox height, px (gives a ~2.1:1 picture)
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS)]
@@ -151,6 +151,7 @@ def finish(shots, video):
         spaced = "  ".join(" ".join(word) for word in text.split(" ")) if font == "title" else text
         alpha = f"if(lt(t,{a}+1),(t-{a}),if(gt(t,{b}-1),({b}-t),1))"
         vf.append(f"drawtext=fontfile={FONTS[font]}:text='{esc(spaced)}':fontsize={size}:fontcolor=white:"
+                  f"shadowcolor=black@0.7:shadowx=0:shadowy=3:borderw=1:bordercolor=black@0.35:"
                   f"x=(w-text_w)/2:y={y}:alpha='{alpha}':enable='between(t,{a},{b})'")
     # audio: song, then muffled hearing after the crash, plus impact + ringing
     c = CRASH
