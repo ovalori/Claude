@@ -7,3 +7,4 @@ transcript*.json
 __pycache__/
 *.mp3
 *.wav
+musicvideo/fonts/
